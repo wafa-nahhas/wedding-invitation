@@ -484,5 +484,26 @@
   });
 })();
 </script>
+<script>
+(function(){
+  var API="https://wafa-batool-wishes.onrender.com";
+  var wishes=document.getElementById("wishes");
+  function card(name,msg){
+    var empty=document.getElementById("wishesEmpty"); if(empty) empty.remove();
+    var a=document.createElement("article"); a.className="wish";
+    var who=document.createElement("p"); who.className="who"; who.textContent=name;
+    var body=document.createElement("p"); body.className="msg"; body.textContent=msg;
+    a.appendChild(who); a.appendChild(body); wishes.appendChild(a);
+  }
+  fetch(API+"/api/wishes").then(function(r){return r.json();}).then(function(list){
+    list.slice().reverse().forEach(function(w){card(w.name,w.message);});
+  }).catch(function(){});
+  document.getElementById("gbForm").addEventListener("submit",function(){
+    var name=document.getElementById("gbName").value.trim();
+    var msg=document.getElementById("gbMsg").value.trim();
+    if(name&&msg){fetch(API+"/api/wishes",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:name,message:msg})}).catch(function(){});}
+  },true);
+})();
+</script>
 </body>
 </html>
